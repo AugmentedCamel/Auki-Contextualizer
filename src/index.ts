@@ -381,6 +381,14 @@ class ContextualizerApp extends AppServer {
         return;
       }
 
+      // Check if domain ID is configured — if not, show onboarding
+      const settings = this.auth.getSettings(userId);
+      if (!settings?.domainId) {
+        const html = await ejs.renderFile(path.join(process.cwd(), 'views', 'onboarding.ejs'), {});
+        res.send(html);
+        return;
+      }
+
       const html = await ejs.renderFile(path.join(process.cwd(), 'views', 'library.ejs'), {});
       res.send(html);
     });
