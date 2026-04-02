@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=overlays-content">
+    <title>Contextualizer - Sign In</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        surface: { DEFAULT: '#0a0a0a', raised: '#141414', overlay: '#1a1a1a' },
+                        accent: { DEFAULT: '#3b82f6', hover: '#2563eb', soft: 'rgba(59,130,246,0.12)' },
+                    },
+                    animation: {
+                        'spin-slow': 'spin 1.2s linear infinite',
+                        'fade-in': 'fadeIn 0.4s ease-out',
+                        'slide-up': 'slideUp 0.5s cubic-bezier(0.16,1,0.3,1)',
+                        'shake': 'shake 0.5s ease-in-out',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+                        shake: { '0%,100%': { transform: 'translateX(0)' }, '25%': { transform: 'translateX(-6px)' }, '75%': { transform: 'translateX(6px)' } },
+                        pulseGlow: { '0%,100%': { boxShadow: '0 0 0 0 rgba(59,130,246,0)' }, '50%': { boxShadow: '0 0 20px 4px rgba(59,130,246,0.15)' } },
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        :root { color-scheme: dark; }
+        html, body { background: #0a0a0a; height: 100%; -webkit-text-size-adjust: 100%; }
+        body { min-height: 100dvh; height: 100dvh; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+        input, button { font-size: 16px; }
+
+        .glass-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+        }
+
+        .input-field {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.2s ease;
+        }
+        .input-field:focus {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(59,130,246,0.5);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px -5px rgba(59,130,246,0.4);
+        }
+        .btn-primary:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .bg-mesh {
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59,130,246,0.08), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(99,102,241,0.05), transparent);
+        }
+
+        .logo-glow {
+            filter: drop-shadow(0 0 20px rgba(59,130,246,0.15));
+        }
+    </style>
+</head>
+<body class="min-h-[100dvh] h-[100dvh] bg-surface text-white flex items-center justify-center p-5 overscroll-none bg-mesh">
+    <div class="w-full max-w-sm space-y-8 animate-fade-in">
+
+        <!-- Logo & Header -->
+        <div class="text-center space-y-5 animate-slide-up">
+            <div class="flex justify-center">
+                <div class="logo-glow transition-transform duration-300 hover:scale-105" style="width:120px;">
+                    <%- include('logo.svg') %>
+                </div>
+            </div>
+            <div class="space-y-2">
+                <h1 class="text-[22px] font-bold tracking-tight text-white/95">Contextualizer</h1>
+                <p class="text-[13px] text-white/40 leading-relaxed max-w-[280px] mx-auto">
+                    Sign in with your Auki Network account to start capturing and logging.
+                </p>
+            </div>
+        </div>
+
+        <!-- Login Card -->
+        <div class="glass-card rounded-2xl p-6 animate-slide-up" style="animation-delay: 0.1s">
+            <form id="loginForm" class="space-y-5">
+                <div class="space-y-4">
+                    <!-- Email -->
+                    <div class="space-y-1.5">
+                        <label for="email" class="block text-xs font-medium text-white/50 uppercase tracking-wider">Email</label>
+                        <input type="email" id="email" name="email" required autocomplete="email"
+                            class="input-field w-full px-3.5 py-2.5 rounded-xl text-white placeholder-white/20 focus:outline-none text-[15px]"
+                            placeholder="you@example.com">
+                    </div>
+
+                    <!-- Password -->
+                    <div class="space-y-1.5">
+                        <label for="password" class="block text-xs font-medium text-white/50 uppercase tracking-wider">Password</label>
+                        <input type="password" id="password" name="password" required autocomplete="current-password"
+                            class="input-field w-full px-3.5 py-2.5 rounded-xl text-white placeholder-white/20 focus:outline-none text-[15px]"
+                            placeholder="Enter your password">
+                    </div>
+
+                    <!-- Remember -->
+                    <label class="flex items-center gap-2.5 cursor-pointer group">
+                        <input type="checkbox" id="saveEmail" name="saveEmail"
+                            class="h-4 w-4 rounded border-white/20 bg-white/5 text-accent focus:ring-accent/30 focus:ring-offset-0 cursor-pointer">
+                        <span class="text-[13px] text-white/40 group-hover:text-white/60 transition-colors">Remember email</span>
+                    </label>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" id="submitBtn"
+                    class="btn-primary w-full py-3 px-4 rounded-xl font-semibold text-white text-[15px] flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
+                    <span id="submitText">Sign In</span>
+                    <svg id="loadingSpinner" class="hidden h-4 w-4 animate-spin-slow" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                        <path class="opacity-80" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+
+                <!-- Error -->
+                <div id="generalError" class="hidden text-[13px] text-red-400/90 text-center py-2 px-3 rounded-lg bg-red-500/5 border border-red-500/10 animate-shake"></div>
+            </form>
+        </div>
+
+        <!-- Footer hint -->
+        <p class="text-center text-[11px] text-white/20 animate-fade-in" style="animation-delay: 0.3s">
+            Set up your domain at <span class="text-white/30">console.posemesh.com</span>
+        </p>
+    </div>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const saveEmailCheckbox = document.getElementById('saveEmail');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const generalError = document.getElementById('generalError');
+
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('savedEmail');
+            if (saved) { emailInput.value = saved; saveEmailCheckbox.checked = true; }
+            // Auto-focus first empty field
+            if (!emailInput.value) emailInput.focus();
+            else if (!passwordInput.value) passwordInput.focus();
+        });
+
+        function showError(msg) {
+            generalError.textContent = msg;
+            generalError.classList.remove('hidden');
+            generalError.classList.remove('animate-shake');
+            void generalError.offsetWidth; // force reflow
+            generalError.classList.add('animate-shake');
+        }
+        function hideError() { generalError.classList.add('hidden'); }
+        function setLoading(on) {
+            submitBtn.disabled = on;
+            submitText.textContent = on ? 'Signing in...' : 'Sign In';
+            loadingSpinner.classList.toggle('hidden', !on);
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideError();
+            setLoading(true);
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            if (saveEmailCheckbox.checked && email) localStorage.setItem('savedEmail', email);
+            else localStorage.removeItem('savedEmail');
+
+            try {
+                const resp = await fetch('/api/auki/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ email, password })
+                });
+                if (!resp.ok) {
+                    const data = await resp.json().catch(() => ({}));
+                    throw new Error(data?.detail || data?.error || 'Unable to authenticate.');
+                }
+                // Restore saved domain ID if available
+                const savedDomain = localStorage.getItem('aukiDomainId');
+                if (savedDomain) {
+                    await fetch('/api/auki/settings', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({ domainId: savedDomain })
+                    }).catch(() => {});
+                }
+                // Success flash
+                submitBtn.classList.add('!bg-green-500');
+                submitText.textContent = 'Success!';
+                setTimeout(() => { window.location.href = '/webview'; }, 400);
+            } catch (err) {
+                showError(err.message || 'Login failed. Please try again.');
+            } finally {
+                setLoading(false);
+            }
+        });
+    </script>
+</body>
+</html>
